@@ -1,0 +1,834 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment Portal | Gnosis Academy</title>
+  <meta name="description" content="Gnosis Academy Academic Enrollment Portal â€” complete your enrollment online.">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3606/3606024.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Roboto:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- Custom Enrollment CSS -->
+  <link rel="stylesheet" href="css/enrollment.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="spa-header">
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+    <a href="index.html" class="hdr-logo">
+      <img src="images/Logo_white.png" alt="Gnosis Academy" onerror="this.style.display='none'">
+      <span>Gnosis <em>Academy</em></span>
+    </a>
+    <div class="hdr-right">
+      <span>Academic Enrollment Portal</span>
+      <a href="index.html"><i class="bi bi-house"></i> Home</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="spa-main">
+
+    <!-- STEP BAR -->
+    <div class="step-bar-wrap hidden" id="stepBarWrap">
+      <div class="step-bar" id="stepBar"></div>
+    </div>
+
+    <!-- TYPE SELECTION -->
+    <section id="screen-select" class="screen active">
+      <!-- Centered Logo -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.85rem; text-decoration: none; margin-bottom: 1.5rem; margin-top: 1rem;">
+        <img src="images/Logo_white.png" alt="Gnosis Academy" style="width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(26,39,68,0.18));" onerror="this.style.display='none'">
+        <span style="font-family: var(--f-h); font-size: 1.75rem; font-weight: 900; color: var(--navy); letter-spacing: -0.5px; line-height: 1;">Gnosis <em style="color: var(--gold); font-style: normal;">Academy</em></span>
+      </div>
+
+      <div class="enroll-card a1" style="margin: 0 auto; max-width: 520px; text-align: center;">
+
+        <div class="card-heading">
+          <h1>How are you <span>enrolling?</span></h1>
+          <p>Select your enrollment type to access the right portal.</p>
+        </div>
+
+        <!-- Choice cards -->
+        <div class="choice-grid" id="choiceGrid">
+
+          <!-- Irregular -->
+          <div class="choice-card irregular" id="tc-irr"
+               role="button" tabindex="0"
+               onclick="pickType('irr')"
+               onkeydown="if(event.key==='Enter'||event.key===' ')pickType('irr')">
+            <div class="card-check"><i class="bi bi-check-lg"></i></div>
+            <div class="card-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <div class="card-title">Irregular Student</div>
+            <div class="card-desc">Returning with pending or retaken subjects.</div>
+            <span class="card-tag tag-navy">
+              <i class="bi bi-mortarboard-fill"></i> Continuing
+            </span>
+          </div>
+
+          <!-- New Enrollee -->
+          <div class="choice-card new-enrolee" id="tc-nw"
+               role="button" tabindex="0"
+               onclick="pickType('nw')"
+               onkeydown="if(event.key==='Enter'||event.key===' ')pickType('nw')">
+            <div class="card-check"><i class="bi bi-check-lg"></i></div>
+            <div class="card-icon"><i class="bi bi-person-plus-fill"></i></div>
+            <div class="card-title">New Enrollee</div>
+            <div class="card-desc">First-time student joining this term.</div>
+            <span class="card-tag tag-gold">
+              <i class="bi bi-star-fill"></i> First Time
+            </span>
+          </div>
+
+        </div>
+
+        <div class="divider">then proceed to login</div>
+
+        <button class="btn-proceed" id="btnStart" disabled onclick="beginFlow()">
+          <span id="startTxt">Select an option above</span>
+          <i class="bi bi-arrow-right btn-arrow"></i>
+        </button>
+
+      </div>
+
+      <!-- Footer links matching enroll-select.html -->
+      <div class="portal-footer a2" style="display: flex; align-items: center; justify-content: center; gap: 0.3rem 1rem; width: 100%; margin-top: 1.5rem; flex-wrap: wrap;">
+        <a href="index.html" style="font-family: var(--f-n); font-size: 0.775rem; color: var(--gray); text-decoration: none;"><i class="bi bi-arrow-left"></i> Back to Home</a>
+        <span class="dot" style="width: 3px; height: 3px; border-radius: 50%; background: var(--border);"></span>
+        <a href="about.html" style="font-family: var(--f-n); font-size: 0.775rem; color: var(--gray); text-decoration: none;"><i class="bi bi-question-circle"></i> Need help?</a>
+        <span class="dot" style="width: 3px; height: 3px; border-radius: 50%; background: var(--border);"></span>
+        <span class="copy" style="font-size: 0.7rem; color: var(--gray); font-family: var(--f-b);">&copy; 2026 Gnosis Academy</span>
+      </div>
+    </section>
+
+    <!-- NEW ENROLLEE: Step 1 â€” Personal Info -->
+    <section id="screen-nw-1" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-person-badge-fill"></i></div>
+          <div>
+            <div class="card-title">Personal Information</div>
+            <div class="card-sub">Enter your details exactly as they appear on your official documents.</div>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="f-group"><label for="nw-fn">First Name <span class="req">*</span></label><input id="nw-fn"
+              type="text" placeholder="e.g. Juan"><span class="f-err" id="e-nw-fn">First name is required.</span></div>
+          <div class="f-group"><label for="nw-ln">Last Name <span class="req">*</span></label><input id="nw-ln"
+              type="text" placeholder="e.g. Dela Cruz"><span class="f-err" id="e-nw-ln">Last name is required.</span>
+          </div>
+          <div class="f-group"><label for="nw-mn">Middle Name</label><input id="nw-mn" type="text"
+              placeholder="Optional"></div>
+          <div class="f-group"><label for="nw-gender">Gender <span class="req">*</span></label><select id="nw-gender">
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Prefer not to say</option>
+            </select><span class="f-err" id="e-nw-gender">Please select a gender.</span></div>
+          <div class="f-group"><label for="nw-dob">Date of Birth <span class="req">*</span></label><input id="nw-dob"
+              type="date"><span class="f-err" id="e-nw-dob">Date of birth is required.</span></div>
+          <div class="f-group"><label for="nw-civil">Civil Status</label><select id="nw-civil">
+              <option value="">Select</option>
+              <option>Single</option>
+              <option>Married</option>
+              <option>Widowed</option>
+            </select></div>
+          <div class="f-group"><label for="nw-email">Email Address <span class="req">*</span></label><input
+              id="nw-email" type="email" placeholder="your@email.com"><span class="f-err" id="e-nw-email">A valid email
+              is required.</span></div>
+          <div class="f-group"><label for="nw-phone">Phone Number <span class="req">*</span></label>
+            <input id="nw-phone" type="tel" placeholder="09XX XXX XXXX" inputmode="numeric" required>
+            <span class="f-err" id="e-nw-phone">A valid Philippine phone number is required (e.g. 0917-123-4567).</span>
+          </div>
+
+          <div class="f-group full">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; flex-wrap:wrap; gap:0.5rem;">
+              <div class="section-hdr sub-hdr">
+                <div class="sh-icon"><i class="bi bi-house-door-fill"></i></div>
+                <div>
+                  <div class="card-title">Home Address <span class="req">*</span></div>
+                </div>
+              </div>
+              <button type="button" class="btn-map-toggle" id="btnMapToggle" onclick="toggleMap()">
+                <i class="bi bi-geo-alt-fill"></i> <span id="mapToggleText">Pinpoint on Map</span>
+              </button>
+            </div>
+            <div class="address-layout" id="addressLayout">
+              <div class="address-inputs">
+                <div class="f-group"><label for="nw-street">Street Address <span class="req">*</span></label><input
+                    id="nw-street" type="text" placeholder="e.g. 123 Main St."><span class="f-err"
+                    id="e-nw-street">Street address is required.</span></div>
+                <div class="f-group"><label for="nw-brgy">Barangay <span class="req">*</span></label><input id="nw-brgy"
+                    type="text" placeholder="e.g. Brgy. 123"><span class="f-err" id="e-nw-brgy">Barangay is
+                    required.</span></div>
+                <div class="f-group"><label for="nw-city">City / Municipality <span class="req">*</span></label><input
+                    id="nw-city" type="text" placeholder="e.g. Quezon City"><span class="f-err" id="e-nw-city">City is
+                    required.</span></div>
+                <div class="f-group"><label for="nw-prov">Province <span class="req">*</span></label><input id="nw-prov"
+                    type="text" placeholder="e.g. Metro Manila"><span class="f-err" id="e-nw-prov">Province is
+                    required.</span></div>
+                <div class="f-group full nw-coords-container">
+                  <div class="coords-row" style="display: flex; gap: 1rem; width: 100%;">
+                    <div style="flex: 1;">
+                      <label for="nw-lat">Latitude</label>
+                      <input id="nw-lat" type="text" readonly placeholder="Latitude">
+                    </div>
+                    <div style="flex: 1;">
+                      <label for="nw-lng">Longitude</label>
+                      <input id="nw-lng" type="text" readonly placeholder="Longitude">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="address-map-container" id="mapContainer">
+                <div id="addrMap"></div>
+                <div class="map-loading hidden" id="mapLoading">
+                  <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
+                  <span>Locating...</span>
+                </div>
+                <div class="map-hint">Drag the gold pin to adjust address</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Background -->
+          <div class="f-group full" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+            <div class="section-hdr sub-hdr">
+              <div class="sh-icon"><i class="bi bi-mortarboard-fill"></i></div>
+              <div>
+                <div class="card-title">Academic Background</div>
+                <div class="card-sub">Provide your previous school details and academic standing.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-group full"><label for="nw-bg-school">Previous School Last Attended <span
+                class="req">*</span></label><input id="nw-bg-school" type="text"
+              placeholder="e.g. Manila Science High School"><span class="f-err" id="e-nw-bg-school">Previous school is
+              required.</span></div>
+          <div class="f-group"><label for="nw-bg-strand">Track / Strand <span class="req">*</span></label>
+            <select id="nw-bg-strand">
+              <option value="">Select</option>
+              <optgroup label="Academic Track">
+                <option>STEM (Science, Technology, Engineering & Mathematics)</option>
+                <option>ABM (Accountancy, Business & Management)</option>
+                <option>HUMSS (Humanities & Social Sciences)</option>
+                <option>GAS (General Academic Strand)</option>
+              </optgroup>
+              <optgroup label="Technical-Vocational-Livelihood">
+                <option>TVL â€“ Home Economics</option>
+                <option>TVL â€“ Industrial Arts</option>
+                <option>TVL â€“ Agri-Fishery Arts</option>
+                <option>TVL â€“ Information & Communications Technology</option>
+              </optgroup>
+              <optgroup label="Arts & Design / Sports">
+                <option>Arts & Design Track</option>
+                <option>Sports Track</option>
+              </optgroup>
+            </select>
+            <span class="f-err" id="e-nw-bg-strand">Please select an option.</span>
+          </div>
+          <div class="f-group"><label for="nw-bg-gwa">General Average <span class="req">*</span></label><input
+              id="nw-bg-gwa" type="number" step="0.01" min="75" max="100" placeholder="e.g. 90.5"><span class="f-err"
+              id="e-nw-bg-gwa">General Average must be between 75 and 100 to qualify.</span></div>
+          <div class="f-group"><label for="nw-bg-lrn">LRN <span class="req">*</span></label><input id="nw-bg-lrn"
+              type="text" placeholder="12-digit Learner Reference Number" maxlength="12" inputmode="numeric"><span
+              class="f-err" id="e-nw-bg-lrn">LRN must be exactly 12 digits.</span></div>
+
+          <!-- Guardian & Emergency Contact -->
+          <div class="f-group full" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+            <div class="section-hdr sub-hdr">
+              <div class="sh-icon"><i class="bi bi-people-fill"></i></div>
+              <div>
+                <div class="card-title">Guardian & Emergency Contact</div>
+                <div class="card-sub">Provide contact information for your guardian and an emergency contact person.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-group"><label for="nw-s1-gname">Guardian Name <span class="req">*</span></label><input
+              id="nw-s1-gname" type="text" placeholder="e.g. Maria dela Cruz"><span class="f-err"
+              id="e-nw-s1-gname">Guardian name is required and may only contain letters, spaces, hyphens, apostrophes
+              and periods.</span></div>
+          <div class="f-group"><label for="nw-s1-gcontact">Guardian Contact <span class="req">*</span></label><input
+              id="nw-s1-gcontact" type="tel" placeholder="09XX XXX XXXX" inputmode="numeric"><span class="f-err"
+              id="e-nw-s1-gcontact">Enter an 11-digit PH mobile number starting with 09 (e.g. 09171234567).</span></div>
+          <div class="f-group"><label for="nw-s1-ecname">Emergency Contact Name <span class="req">*</span></label><input
+              id="nw-s1-ecname" type="text" placeholder="e.g. Jose dela Cruz"><span class="f-err"
+              id="e-nw-s1-ecname">Emergency contact name is required and may only contain letters, spaces, hyphens,
+              apostrophes and periods.</span></div>
+          <div class="f-group"><label for="nw-s1-ecnum">Emergency Contact Number <span
+                class="req">*</span></label><input id="nw-s1-ecnum" type="tel" placeholder="09XX XXX XXXX"
+              inputmode="numeric"><span class="f-err" id="e-nw-s1-ecnum">Enter an 11-digit PH mobile number starting
+              with 09 (e.g. 09171234567).</span></div>
+        </div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+        <button class="btn-next" onclick="nextStep()">Next <i class="bi bi-arrow-right ir"></i></button>
+      </div>
+      </div>
+    </section>
+
+    <!-- NEW ENROLLEE: Step 2 â€” Program & NSTP Selection -->
+    <section id="screen-nw-2" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+          <div>
+            <div class="card-title">Program &amp; NSTP Selection</div>
+            <div class="card-sub">Choose your desired academic course and preferred National Service component.</div>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="f-group full">
+            <label for="nw-course">Program / Course <span class="req">*</span></label>
+            <select id="nw-course">
+              <option value="">Select your program</option>
+              <optgroup label="College of Computing">
+                <option>BS Computer Science</option>
+                <option>BS Information Technology</option>
+                <option>BS Information Systems</option>
+              </optgroup>
+              <optgroup label="College of Business">
+                <option>BS Business Administration</option>
+                <option>BS Accountancy</option>
+                <option>BS Entrepreneurship</option>
+              </optgroup>
+              <optgroup label="College of Education">
+                <option>Bachelor in Elementary Education</option>
+                <option>Bachelor in Secondary Education</option>
+              </optgroup>
+              <optgroup label="College of Engineering">
+                <option>BS Civil Engineering</option>
+                <option>BS Electrical Engineering</option>
+                <option>BS Mechanical Engineering</option>
+              </optgroup>
+              <optgroup label="College of Health Sciences">
+                <option>BS Nursing</option>
+                <option>BS Medical Laboratory Science</option>
+              </optgroup>
+            </select>
+            <span class="f-err" id="e-nw-course">Please select a program.</span>
+          </div>
+
+          <div class="f-group full">
+            <label for="nw-nstp">NSTP Component <span class="req">*</span></label>
+            <select id="nw-nstp">
+              <option value="">Select NSTP component</option>
+              <option>Civic Welfare Training Service (CWTS)</option>
+              <option>Reserve Officers' Training Corps (ROTC)</option>
+              <option>Literacy Training Service (LTS)</option>
+            </select>
+            <span class="f-err" id="e-nw-nstp">Please select an NSTP component.</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next" onclick="nextStep()">Next <i class="bi bi-arrow-right ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ENROLLEE: Step 3 â€” Requirements & Guardian Information -->
+    <section id="screen-nw-3" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-file-earmark-arrow-up-fill"></i></div>
+          <div>
+            <div class="card-title">Admission Documents Checklist</div>
+            <div class="card-sub">Upload high-quality files (PDF, JPG, PNG, WEBP) of your requirements.</div>
+          </div>
+        </div>
+        <div class="fg">
+          <!-- Document Uploads Checklist -->
+          <div class="f-group full" style="margin-top: 0.5rem;">
+            <div class="requirements-list"
+              style="display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 0.8rem; width: 100%;">
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--ivory); flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">Report Card (Form 137) <span
+                      class="req">*</span></div>
+                  <div style="font-size: 0.72rem; color: var(--gray);" id="lbl-nw-req-card">No file selected.</div>
+                </div>
+                <input type="file" id="nw-req-card" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;"
+                  onchange="updateFileLabel(this)">
+                <button type="button" class="btn-ghost"
+                  style="padding: 0.4rem 0.85rem; font-size: 0.72rem; border-radius: 8px; font-weight:600;"
+                  onclick="document.getElementById('nw-req-card').click()"><i class="bi bi-upload"></i> Upload</button>
+              </div>
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--ivory); flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">Senior High School Diploma / Form 138
+                    <span class="req">*</span></div>
+                  <div style="font-size: 0.72rem; color: var(--gray);" id="lbl-nw-req-diploma">No file selected.</div>
+                </div>
+                <input type="file" id="nw-req-diploma" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;"
+                  onchange="updateFileLabel(this)">
+                <button type="button" class="btn-ghost"
+                  style="padding: 0.4rem 0.85rem; font-size: 0.72rem; border-radius: 8px; font-weight:600;"
+                  onclick="document.getElementById('nw-req-diploma').click()"><i class="bi bi-upload"></i>
+                  Upload</button>
+              </div>
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--ivory); flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">PSA Birth Certificate <span
+                      class="req">*</span></div>
+                  <div style="font-size: 0.72rem; color: var(--gray);" id="lbl-nw-req-birth">No file selected.</div>
+                </div>
+                <input type="file" id="nw-req-birth" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;"
+                  onchange="updateFileLabel(this)">
+                <button type="button" class="btn-ghost"
+                  style="padding: 0.4rem 0.85rem; font-size: 0.72rem; border-radius: 8px; font-weight:600;"
+                  onclick="document.getElementById('nw-req-birth').click()"><i class="bi bi-upload"></i> Upload</button>
+              </div>
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--ivory); flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">Good Moral Character
+                    Certificate <span class="req">*</span></div>
+                  <div style="font-size: 0.72rem; color: var(--gray);" id="lbl-nw-req-moral">No file selected.</div>
+                </div>
+                <input type="file" id="nw-req-moral" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;"
+                  onchange="updateFileLabel(this)">
+                <button type="button" class="btn-ghost"
+                  style="padding: 0.4rem 0.85rem; font-size: 0.72rem; border-radius: 8px; font-weight:600;"
+                  onclick="document.getElementById('nw-req-moral').click()"><i class="bi bi-upload"></i> Upload</button>
+              </div>
+            </div>
+            <span class="f-err" id="e-nw-requirements">Please upload all required admission documents.</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next" onclick="nextStep()">Next <i class="bi bi-arrow-right ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ENROLLEE: Step 4 â€” Schedule Preference -->
+    <section id="screen-nw-4" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-calendar-event-fill"></i></div>
+          <div>
+            <div class="card-title">Schedule Preference</div>
+            <div class="card-sub">Select an available section to view its actual class schedule.</div>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="f-group full">
+            <label for="nw-shift">Available Section <span class="req">*</span></label>
+            <select id="nw-shift" onchange="updateSchedulePreview()">
+              <option value="">Select an available section</option>
+            </select>
+            <span class="f-err" id="e-nw-shift">Please select a preferred shift.</span>
+          </div>
+
+          <div class="f-group full" id="schedule-preview-box" style="margin-top: 0.5rem; display: none;">
+            <label>Section Schedule Preview</label>
+            <div class="schedule-table-wrapper">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Day &amp; Time</th>
+                    <th>Professor</th>
+                  </tr>
+                </thead>
+                <tbody id="sched-preview-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next" onclick="nextStep()">Next <i class="bi bi-arrow-right ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ENROLLEE: Step 5 â€” Payment -->
+    <section id="screen-nw-5" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-credit-card-fill"></i></div>
+          <div>
+            <div class="card-title">Tuition Payment</div>
+            <div class="card-sub">Choose your payment option. Online payments are completed securely through Xendit.</div>
+          </div>
+        </div>
+
+        <div class="fg">
+          <div class="f-group full">
+            <label for="nw-pay-scheme">Payment Scheme <span class="req">*</span></label>
+            <select id="nw-pay-scheme" onchange="updatePaymentCalculation()">
+              <option value="">Select payment scheme</option>
+              <option value="full">Full Payment (&#8369;15,000.00)</option>
+              <option value="installment">Installment Plan (30% Downpayment: &#8369;4,500.00)</option>
+            </select>
+            <span class="f-err" id="e-nw-pay-scheme">Please select a payment scheme.</span>
+          </div>
+
+          <!-- Payment Calculation Breakdown -->
+          <div class="f-group full" id="payment-breakdown-box"
+            style="display: none; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+            <div
+              style="background: var(--ivory); border: 1.5px solid var(--border); border-radius: 12px; padding: 1.2rem; font-size: 0.85rem; line-height: 1.6; color: var(--charcoal); box-shadow: var(--shadow);">
+              <div
+                style="font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                <i class="bi bi-calculator" style="color: var(--gold);"></i> Payment Breakdown
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <div style="display: flex; justify-content: space-between;"><span>Total Tuition &amp; Fees:</span><span
+                    style="font-weight: 600; color: var(--navy);">&#8369;15,000.00</span></div>
+                <div
+                  style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 0.4rem;"
+                  id="breakdown-downpayment-row"><span>Minimum Downpayment (30%):</span><span
+                    style="font-weight: 600; color: var(--navy);" id="breakdown-downpayment">&#8369;4,500.00</span></div>
+                <div
+                  style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-top: 0.2rem; color: var(--navy);">
+                  <span>Total Amount Due Now:</span><span id="breakdown-due">&#8369;4,500.00</span></div>
+                <div style="display: flex; justify-content: space-between; color: var(--gray); font-size: 0.78rem;"
+                  id="breakdown-installments-row"><span>Remaining Installment Terms:</span><span>3 payments of &#8369;3,500.00
+                    / term</span></div>
+              </div>
+            </div>
+          </div>
+
+          <input id="nw-pay-method" type="hidden" value="ewallet">
+
+          <!-- Bank Details Box -->
+          <div class="f-group full payment-details-box" id="pay-details-bank"
+            style="display: none; margin-top: 0.5rem;">
+            <div
+              style="background: var(--parchment); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; font-size: 0.8rem; line-height: 1.6; color: var(--charcoal);">
+              <div
+                style="font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                <i class="bi bi-bank" style="color: var(--gold);"></i> Official Bank Accounts
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <div><strong>Landbank of the Philippines:</strong><br>Account Name: Gnosis Academy Inc.<br>Account
+                  Number: 1234-5678-90</div>
+                <div><strong>Bank of the Philippine Islands (BPI):</strong><br>Account Name: Gnosis Academy
+                  Inc.<br>Account Number: 9876-5432-10</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- E-Wallet Details Box -->
+          <div class="f-group full payment-details-box" id="pay-details-ewallet"
+            style="display: none; margin-top: 0.5rem;">
+            <div
+              style="background: var(--parchment); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; font-size: 0.8rem; line-height: 1.6; color: var(--charcoal);">
+              <div
+                style="font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                <i class="bi bi-phone-fill" style="color: var(--gold);"></i> Mobile E-Wallets
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <div><strong>GCash:</strong> Merchant Name: GNOSIS ACADEMY<br>GCash Number: 0917-123-4567</div>
+                <div><strong>Maya:</strong> Merchant Name: GNOSIS ACADEMY<br>Maya Business Number: 0917-765-4321</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cashier Details Box -->
+          <div class="f-group full payment-details-box" id="pay-details-cashier"
+            style="display: none; margin-top: 0.5rem;">
+            <div
+              style="background: var(--parchment); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; font-size: 0.8rem; line-height: 1.6; color: var(--charcoal);">
+              <div
+                style="font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                <i class="bi bi-geo-alt-fill" style="color: var(--gold);"></i> School Cashier Payment Instructions
+              </div>
+              <div>Please proceed to the Main Administration Building, Window 3 (School Cashier). Cash and check
+                payments are accepted from Monday to Friday, 8:00 AM â€“ 5:00 PM. Make sure to present your enrollment
+                reference number.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next gold" onclick="nextStep()">Pay Now <i class="bi bi-credit-card ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IRREGULAR: Step 1 â€” Verification -->
+    <section id="screen-irr-1" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <div>
+            <div class="card-title">Student Verification</div>
+            <div class="card-sub">Enter your student information to verify your enrollment record.</div>
+          </div>
+        </div>
+        <div class="info-note"><i class="bi bi-info-circle-fill"></i><span>Your details must match the records in the
+            system. Contact the Registrar's Office if you encounter any issues.</span></div>
+        <div class="fg">
+          <div class="f-group"><label for="irr-id">Student ID Number <span class="req">*</span></label><input
+              id="irr-id" type="text" placeholder="e.g. 2022-00001"><span class="f-err" id="e-irr-id">Student ID is
+              required.</span></div>
+          <div class="f-group"><label for="irr-sy">School Year <span class="req">*</span></label><select id="irr-sy">
+              <option value="">Select</option>
+              <option>2026 â€“ 2027</option>
+              <option>2025 â€“ 2026</option>
+            </select><span class="f-err" id="e-irr-sy">School year is required.</span></div>
+          <div class="f-group"><label for="irr-fn">First Name <span class="req">*</span></label><input id="irr-fn"
+              type="text" placeholder="As registered"><span class="f-err" id="e-irr-fn">First name is required.</span>
+          </div>
+          <div class="f-group"><label for="irr-ln">Last Name <span class="req">*</span></label><input id="irr-ln"
+              type="text" placeholder="As registered"><span class="f-err" id="e-irr-ln">Last name is required.</span>
+          </div>
+            <div class="f-group"><label for="irr-email">Email Address <span class="req">*</span></label><input id="irr-email"
+              type="email" placeholder="your@email.com"><span class="f-err" id="e-irr-email">A valid email is required.</span></div>
+          <div class="f-group full">
+            <label for="irr-course">Current Program / Course <span class="req">*</span></label>
+            <select id="irr-course">
+              <option value="">Select your program</option>
+              <optgroup label="College of Computing">
+                <option>BS Computer Science</option>
+                <option>BS Information Technology</option>
+                <option>BS Information Systems</option>
+              </optgroup>
+              <optgroup label="College of Business">
+                <option>BS Business Administration</option>
+                <option>BS Accountancy</option>
+              </optgroup>
+              <optgroup label="College of Education">
+                <option>Bachelor in Elementary Education</option>
+                <option>Bachelor in Secondary Education</option>
+              </optgroup>
+              <optgroup label="College of Engineering">
+                <option>BS Civil Engineering</option>
+                <option>BS Electrical Engineering</option>
+              </optgroup>
+              <optgroup label="College of Health Sciences">
+                <option>BS Nursing</option>
+                <option>BS Medical Laboratory Science</option>
+              </optgroup>
+            </select>
+            <span class="f-err" id="e-irr-course">Program is required.</span>
+          </div>
+          <div class="f-group"><label for="irr-year">Current Year Level <span class="req">*</span></label><select
+              id="irr-year">
+              <option value="">Select</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+              <option>5th Year</option>
+            </select><span class="f-err" id="e-irr-year">Year level is required.</span></div>
+          <div class="f-group"><label for="irr-sem">Semester Enrolling In <span class="req">*</span></label><select
+              id="irr-sem">
+              <option value="">Select</option>
+              <option>1st Semester</option>
+              <option>2nd Semester</option>
+              <option>Summer</option>
+            </select><span class="f-err" id="e-irr-sem">Semester is required.</span></div>
+        </div>
+
+        <!-- Academic Background -->
+        <div class="f-group full" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+          <div class="section-hdr sub-hdr">
+            <div class="sh-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+              <div class="card-title">Academic Background</div>
+              <div class="card-sub">Provide your previous school details and academic standing.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-group full"><label for="irr-bg-school">Previous School Last Attended <span
+              class="req">*</span></label><input id="irr-bg-school" type="text"
+            placeholder="e.g. Manila Science High School"><span class="f-err" id="e-irr-bg-school">Previous school is
+            required.</span></div>
+        <div class="f-group"><label for="irr-bg-strand">Track / Strand <span class="req">*</span></label>
+          <select id="irr-bg-strand">
+            <option value="">Select</option>
+            <optgroup label="Academic Track">
+              <option>STEM (Science, Technology, Engineering & Mathematics)</option>
+              <option>ABM (Accountancy, Business & Management)</option>
+              <option>HUMSS (Humanities & Social Sciences)</option>
+              <option>GAS (General Academic Strand)</option>
+            </optgroup>
+            <optgroup label="Technical-Vocational-Livelihood">
+              <option>TVL â€“ Home Economics</option>
+              <option>TVL â€“ Industrial Arts</option>
+              <option>TVL â€“ Agri-Fishery Arts</option>
+              <option>TVL â€“ Information & Communications Technology</option>
+            </optgroup>
+            <optgroup label="Arts & Design / Sports">
+              <option>Arts & Design Track</option>
+              <option>Sports Track</option>
+            </optgroup>
+          </select>
+          <span class="f-err" id="e-irr-bg-strand">Please select an option.</span>
+        </div>
+        <div class="f-group"><label for="irr-bg-gwa">General Average <span class="req">*</span></label><input
+            id="irr-bg-gwa" type="number" step="0.01" min="75" max="100" placeholder="e.g. 90.5"><span class="f-err"
+            id="e-irr-bg-gwa">General Average must be between 75 and 100 to qualify.</span></div>
+        <div class="f-group"><label for="irr-bg-lrn">LRN <span class="req">*</span></label><input id="irr-bg-lrn"
+            type="text" placeholder="12-digit Learner Reference Number" maxlength="12" inputmode="numeric"><span
+            class="f-err" id="e-irr-bg-lrn">LRN must be exactly 12 digits.</span></div>
+
+        <!-- Guardian & Emergency Contact -->
+        <div class="f-group full" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+          <div class="section-hdr sub-hdr">
+            <div class="sh-icon"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <div class="card-title">Guardian & Emergency Contact</div>
+              <div class="card-sub">Provide contact information for your guardian and an emergency contact person.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-group"><label for="irr-s1-gname">Guardian Name <span class="req">*</span></label><input
+            id="irr-s1-gname" type="text" placeholder="e.g. Maria dela Cruz"><span class="f-err"
+            id="e-irr-s1-gname">Guardian name is required and may only contain letters, spaces, hyphens, apostrophes and
+            periods.</span></div>
+        <div class="f-group"><label for="irr-s1-gcontact">Guardian Contact <span class="req">*</span></label><input
+            id="irr-s1-gcontact" type="tel" placeholder="09XX XXX XXXX" inputmode="numeric"><span class="f-err"
+            id="e-irr-s1-gcontact">Enter an 11-digit PH mobile number starting with 09 (e.g. 09171234567).</span></div>
+        <div class="f-group"><label for="irr-s1-ecname">Emergency Contact Name <span class="req">*</span></label><input
+            id="irr-s1-ecname" type="text" placeholder="e.g. Jose dela Cruz"><span class="f-err"
+            id="e-irr-s1-ecname">Emergency contact name is required and may only contain letters, spaces, hyphens,
+            apostrophes and periods.</span></div>
+        <div class="f-group"><label for="irr-s1-ecnum">Emergency Contact Number <span class="req">*</span></label><input
+            id="irr-s1-ecnum" type="tel" placeholder="09XX XXX XXXX" inputmode="numeric"><span class="f-err"
+            id="e-irr-s1-ecnum">Enter an 11-digit PH mobile number starting with 09 (e.g. 09171234567).</span></div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next" onclick="nextStep()">Next <i class="bi bi-arrow-right ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IRREGULAR: Step 2 â€” Subject Selection -->
+    <section id="screen-irr-2" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-journal-check"></i></div>
+          <div>
+            <div class="card-title">Subject Selection</div>
+            <div class="card-sub">Choose the subjects you need to enroll in. Filter by year level to find yours quickly.
+            </div>
+          </div>
+        </div>
+        <div class="subj-filters">
+          <button class="f-btn on" data-yr="all" onclick="filterSubj(this)">All</button>
+          <button class="f-btn" data-yr="1" onclick="filterSubj(this)">1st Year</button>
+          <button class="f-btn" data-yr="2" onclick="filterSubj(this)">2nd Year</button>
+          <button class="f-btn" data-yr="3" onclick="filterSubj(this)">3rd Year</button>
+          <button class="f-btn" data-yr="4" onclick="filterSubj(this)">4th Year</button>
+        </div>
+        <div class="subj-list" id="subjList"></div>
+        <div class="subj-footer">
+          <span class="sf-lbl"><i class="bi bi-bookmark-check-fill"></i> Total Selected</span>
+          <span class="sf-val"><span id="selCount">0</span> subjects &middot; <span id="selUnits">0</span> units</span>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Back</button>
+          <button class="btn-next gold" onclick="nextStep()">Pay Now <i class="bi bi-credit-card ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="screen-review" class="screen">
+      <div class="card">
+        <div class="section-hdr">
+          <div class="sh-icon"><i class="bi bi-clipboard-check-fill"></i></div>
+          <div>
+            <div class="card-title">Review &amp; Confirm</div>
+            <div class="card-sub">Please review all details carefully before submitting your enrollment.</div>
+          </div>
+        </div>
+        <div id="reviewContent"></div>
+        <div class="declaration"><strong>Declaration:</strong> I hereby certify that all information provided in this
+          form is true and correct to the best of my knowledge. I understand that providing false information may result
+          in cancellation of my enrollment and disciplinary action.</div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack()"><i class="bi bi-arrow-left il"></i> Edit</button>
+          <button class="btn-next gold" onclick="submitNow()">Submit Enrollment <i
+              class="bi bi-send-fill ir"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section id="screen-success" class="screen">
+      <div class="card">
+        <div class="success-wrap">
+          <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+          <div class="success-ttl">Enrollment Submitted!</div>
+          <div class="success-sub">Your enrollment request has been received and is pending review by the Registrar's
+            Office. You will be notified via email once it has been processed.</div>
+          <div class="ref-box">
+            <div class="ref-lbl">Reference Number</div>
+            <div class="ref-num" id="refNum">GNA-2026-00000</div>
+          </div>
+          <div class="next-steps">
+            <div class="ns-title">What happens next</div>
+            <ul class="ns-list">
+              <li><span class="ns-num">1</span><span>Check your email for a confirmation with your reference
+                  number.</span></li>
+              <li><span class="ns-num">2</span><span>Visit the Registrar's Office within 3â€“5 working days to submit
+                  physical requirements.</span></li>
+                <li><span class="ns-num">3</span><span>Your payment will be verified by the Registrar's Office.</span></li>
+                <li><span class="ns-num">4</span><span>Receive your Certificate of Registration (COR) upon full
+                  payment.</span></li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+            <a href="index.html" class="btn-ghost"><i class="bi bi-house"></i> Return to Home</a>
+            <a href="student-dashboard.html" class="btn-ghost"><i class="bi bi-speedometer2"></i> Go to Student
+              Dashboard</a>
+            <button type="button" class="btn-ghost" onclick="resetAll()"><i class="bi bi-arrow-repeat"></i> Start New Enrollment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app-alert.js"></script>
+  <script src="js/enrollment.js?v=20260822-payment-simple"></script>
+</body>
+
+</html>
+

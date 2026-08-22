@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function() {
+      try {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Gnosis Academy Student Portal</title>
+  <meta name="description"
+    content="Access your Gnosis Academy student portal, check schedules, track grades, and collaborate with peers." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/Logo.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Core Styles & Login Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="login-body">
+
+  <div class="login-card">
+
+    <!-- Left Panel: Form Side -->
+    <div class="login-form-side">
+      <div class="login-form-inner">
+        <div>
+          <a href="index.html" class="login-brand">
+            <img src="images/Logo_white.png" alt="Gnosis Academy Logo" id="brandLogoImg" class="login-brand-logo" onerror="this.onerror=null; this.src='images/Logo.png';">
+            <span class="login-brand-name">Gnosis Academy</span>
+          </a>
+
+          <div class="login-header-group">
+            <h1 class="login-title">Sign in to portal</h1>
+            <p class="login-subtitle">Welcome back! Access your student dashboard, schedules, and active enrollments.</p>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)">
+
+            <div class="login-input-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="login-input-wrapper">
+                <input id="loginEmail" type="email" class="login-input" placeholder="e.g. student@gnosis.edu.ph" required>
+              </div>
+              <div class="f-err" id="e-loginEmail" style="display: none; font-size: 0.75rem; color: #ef4444; margin-top: 0.3rem; padding-left: 0.5rem;">
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <div class="login-input-group">
+              <label for="loginPassword">Password</label>
+              <div class="login-input-wrapper">
+                <input id="loginPassword" type="password" class="login-input" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()">
+                  <i class="bi bi-eye" id="passwordToggleIcon"></i>
+                </button>
+              </div>
+              <div class="f-err" id="e-loginPassword" style="display: none; font-size: 0.75rem; color: #ef4444; margin-top: 0.3rem; padding-left: 0.5rem;">
+                Password must be at least 6 characters.
+              </div>
+            </div>
+
+            <div class="remember-forgot-row">
+              <label class="remember-checkbox">
+                <input type="checkbox" id="rememberMe" checked>
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-submit-btn">
+              Sign In <i class="bi bi-arrow-right-short"></i>
+            </button>
+          </form>
+
+          <div class="social-divider">
+            <span>or sign in with</span>
+          </div>
+
+          <div class="social-login-row">
+            <button class="social-btn" onclick="handleSocialLogin('Google')">
+              <i class="bi bi-google text-danger"></i> Google
+            </button>
+          </div>
+        </div>
+
+        <div class="login-links-footer">
+          <div>
+            New student? <a href="enroll-select.html" class="login-link">Enroll Now</a>
+          </div>
+          <div>
+            Staff Member? <a href="staff-login.html" class="login-link">Staff Portal Sign In &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Visual Side â€” Abstract Illustration -->
+    <div class="login-visual-side">
+      <div class="visual-inner">
+
+        <!-- SVG Abstract Background Illustration -->
+                <!-- SVG Abstract Background Illustration -->
+        <svg class="visual-svg" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice">
+          <!-- Base Navy Bg -->
+          <rect width="600" height="800" fill="#1a2744" />
+
+          <!-- Large blurred gold blob â€” top right -->
+          <circle cx="520" cy="100" r="200" fill="#c9992c" opacity="0.18" />
+          <!-- Medium blob â€” bottom left -->
+          <circle cx="60" cy="680" r="160" fill="#c9992c" opacity="0.22" />
+          <!-- Small accent blob â€” center -->
+          <circle cx="300" cy="400" r="90" fill="#e0b84a" opacity="0.10" />
+
+          <!-- Decorative rings -->
+          <circle cx="520" cy="100" r="240" fill="none" stroke="#c9992c" stroke-width="1" opacity="0.15" />
+          <circle cx="520" cy="100" r="300" fill="none" stroke="#c9992c" stroke-width="0.5" opacity="0.08" />
+          <circle cx="60" cy="680" r="200" fill="none" stroke="#e0b84a" stroke-width="1" opacity="0.12" />
+
+          <!-- Grid dot pattern -->
+          <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.2" fill="#ffffff" opacity="0.06" />
+          </pattern>
+          <rect width="600" height="800" fill="url(#dots)" />
+
+          <!-- Geometric floating shapes -->
+          <circle cx="80" cy="320" r="70" fill="none" stroke="#c9992c" stroke-width="2" opacity="0.25"
+            class="svg-float-1" />
+          <circle cx="160" cy="160" r="14" fill="#c9992c" opacity="0.55" class="svg-float-2" />
+          <circle cx="460" cy="600" r="20" fill="#e0b84a" opacity="0.40" class="svg-float-3" />
+          <circle cx="380" cy="220" r="6" fill="#ffffff" opacity="0.30" class="svg-float-2" />
+          <circle cx="200" cy="560" r="8" fill="#c9992c" opacity="0.50" class="svg-float-1" />
+          <circle cx="540" cy="420" r="10" fill="#e0b84a" opacity="0.35" class="svg-float-3" />
+
+          <!-- Diagonal accent line cluster -->
+          <line x1="0" y1="500" x2="200" y2="300" stroke="#c9992c" stroke-width="0.8" opacity="0.15" />
+          <line x1="0" y1="530" x2="230" y2="330" stroke="#c9992c" stroke-width="0.5" opacity="0.10" />
+          <line x1="400" y1="800" x2="600" y2="550" stroke="#e0b84a" stroke-width="0.8" opacity="0.15" />
+
+          <!-- Top-left corner bracket -->
+          <path d="M 30 30 L 30 80 M 30 30 L 80 30" stroke="#c9992c" stroke-width="2.5" fill="none" opacity="0.5"
+            stroke-linecap="round" />
+          <!-- Bottom-right corner bracket -->
+          <path d="M 570 770 L 570 720 M 570 770 L 520 770" stroke="#e0b84a" stroke-width="2.5" fill="none"
+            opacity="0.5" stroke-linecap="round" />
+        </svg>
+
+        <!-- Auto-cycling Tagline Carousel -->
+        <div class="visual-tagline" id="taglineCarousel">
+          <div class="visual-tagline-container">
+            <div class="tagline-slides-wrapper">
+              <!-- Slide 1: Learning Journey -->
+              <div class="tagline-slide active" id="slide-0">
+                <div class="visual-tagline-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <h2 class="visual-tagline-title">Empower Your Learning Journey</h2>
+                <p class="visual-tagline-sub">Access your grades, schedules, and academic records â€” all in one place.</p>
+              </div>
+
+              <!-- Slide 2: Our Mission -->
+              <div class="tagline-slide" id="slide-1">
+                <div class="visual-tagline-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                <h2 class="visual-tagline-title">Our Mission</h2>
+                <p class="visual-tagline-sub">Empowering every student through excellence in education, character formation, and meaningful community service.</p>
+              </div>
+
+              <!-- Slide 3: Our Vision -->
+              <div class="tagline-slide" id="slide-2">
+                <div class="visual-tagline-icon"><i class="bi bi-eye-fill"></i></div>
+                <h2 class="visual-tagline-title">Our Vision</h2>
+                <p class="visual-tagline-sub">To be a leading academic institution that shapes future-ready leaders with integrity, wisdom, and a passion for lifelong learning.</p>
+              </div>
+            </div>
+
+            <!-- Dot indicators -->
+            <div class="visual-tagline-dots">
+              <span class="vt-dot active" onclick="goToSlide(0)"></span>
+              <span class="vt-dot" onclick="goToSlide(1)"></span>
+              <span class="vt-dot" onclick="goToSlide(2)"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating stat badge â€” top -->
+        <div class="overlay-stat-badge top-badge">
+          <i class="bi bi-people-fill overlay-stat-icon"></i>
+          <div>
+            <div class="overlay-stat-value">1,240+</div>
+            <div class="overlay-stat-label">Active Students</div>
+          </div>
+        </div>
+
+        <!-- Floating stat badge â€” bottom -->
+        <div class="overlay-stat-badge bottom-badge">
+          <i class="bi bi-journal-check overlay-stat-icon"></i>
+          <div>
+            <div class="overlay-stat-value">98%</div>
+            <div class="overlay-stat-label">Enrollment Success Rate</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app-alert.js"></script>
+
+  <!-- Login Controller -->
+  <script src="js/login.js"></script>
+
+  <!-- Dynamic Theme Switcher & Carousel Controller -->
+  <script>
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.style.cssText = 'background:#ffffff!important; border-left:5px solid #a67c20!important; border-radius:14px!important; padding:14px 20px!important; box-shadow:0 10px 30px rgba(0,0,0,0.18)!important; display:flex!important; align-items:center!important; gap:12px!important; font-size:0.88rem!important; font-weight:700!important; color:#1f2937!important;';
+
+      let icon = 'bi-info-circle-fill';
+      if (type === 'error') icon = 'bi-x-circle-fill';
+      if (type === 'success') icon = 'bi-check-circle-fill';
+
+      toast.innerHTML = `<i class="bi ${icon}" style="color:#3b82f6; font-size:1.2rem;"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+        document.addEventListener('DOMContentLoaded', function() {
+      document.documentElement.setAttribute('data-theme', 'light');
+      var logo = document.getElementById('brandLogoImg');
+      if (logo) {
+        logo.setAttribute('src', 'images/Logo.jpg');
+      }
+    });
+
+    /* Tagline Carousel */
+    let currentSlide = 0;
+    const totalSlides = 3;
+    let carouselTimer;
+
+    function goToSlide(index) {
+      if (index === currentSlide) return;
+      const prevIndex = currentSlide;
+
+      document.querySelectorAll('.vt-dot')[prevIndex].classList.remove('active');
+      document.querySelectorAll('.vt-dot')[index].classList.add('active');
+
+      const prevSlide = document.getElementById('slide-' + prevIndex);
+      const nextSlide = document.getElementById('slide-' + index);
+
+      prevSlide.classList.remove('active');
+      prevSlide.classList.add('prev');
+
+      nextSlide.classList.remove('prev');
+      nextSlide.classList.add('active');
+
+      currentSlide = index;
+
+      setTimeout(() => {
+        prevSlide.classList.remove('prev');
+      }, 550);
+
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(nextSlideFn, 4000);
+    }
+
+    function nextSlideFn() {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }
+
+    carouselTimer = setInterval(nextSlideFn, 4000);
+  </script>
+</body>
+</html>
+
+
+
+

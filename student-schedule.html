@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Schedule | Gnosis Academy</title>
+  <meta name="description" content="Gnosis Academy Student Portal Schedule Grid." />
+  <link rel="icon" type="image/png" href="images/Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+  <link rel="stylesheet" href="css/student-schedule.css" />
+</head>
+
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- ---- LEFT SIDEBAR ---- -->
+    <aside class="sidebar">
+      
+      <!-- Brand Logo -->
+      <div class="sidebar-logo">
+        <span class="sidebar-univ">Gnosis Academy</span>
+        <span class="sidebar-portal">Student Portal</span>
+      </div>
+
+      <!-- Nav List -->
+      <nav class="sidebar-nav">
+        <a href="student-dashboard.html" class="nav-item" id="nav-overview">
+          <span class="nav-num">01</span>
+          <span class="nav-icon"><i class="bi bi-grid-fill"></i></span>
+          Overview
+        </a>
+        <a href="student-registration.html" class="nav-item" id="nav-registration">
+          <span class="nav-num">02</span>
+          <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+          Registration
+        </a>
+        <a href="student-schedule.html" class="nav-item active" id="nav-schedule">
+          <span class="nav-num">03</span>
+          <span class="nav-icon"><i class="bi bi-calendar-event"></i></span>
+          Schedule
+        </a>
+        <a href="student-payment.html" class="nav-item" id="nav-financial">
+          <span class="nav-num">04</span>
+          <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+          Payment
+        </a>
+        <a href="student-transcript.html" class="nav-item" id="nav-transcript">
+          <span class="nav-num">05</span>
+          <span class="nav-icon"><i class="bi bi-file-earmark-text"></i></span>
+          Grade Viewing
+        </a>
+      </nav>
+
+      <!-- Student Profile Card (Clickable for Account / Password Settings) -->
+      <div class="student-card" onclick="openPasswordSettings()" title="Account Settings &amp; Password" role="button" tabindex="0">
+        <div class="student-avatar" id="avatarInitials">MR</div>
+        <div class="student-info">
+          <span class="student-name" id="studentDisplayLabel">Maya Rosenthal</span>
+          <span class="student-id" id="studentDisplayId">ID Â· 2026-07831</span>
+        </div>
+        <button class="logout-btn" onclick="event.stopPropagation(); logOut(event);" title="Sign out" aria-label="Sign out">
+          <i class="bi bi-box-arrow-left"></i>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ---- MAIN CONTENT AREA ---- -->
+    <main class="main-content">
+      
+      <!-- Header -->
+      <header class="main-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+        <div>
+          <span class="header-meta">Academic Portal &middot; Class Schedule Grid</span>
+          <h1 class="header-greeting">Class Schedule</h1>
+        </div>
+        
+        <!-- Header Actions: Dark Mode & Notifications -->
+        <div class="header-right-actions" style="display: flex; align-items: center; gap: 0.75rem;">
+          <!-- Theme Switcher Button -->
+          <button class="toggle-pill" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+            <span id="themeToggleText">Light Mode</span>
+          </button>
+
+          <!-- Notification Bell Wrapper -->
+          <div class="notification-wrapper" style="position: relative; z-index: 100;">
+            <button class="notif-btn" id="notifBtn" onclick="toggleNotifications(event)" style="background: none; border: 1px solid var(--border-color); color: var(--text-main); font-size: 1.1rem; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; position: relative;">
+              <i class="bi bi-bell-fill"></i>
+              <span class="notif-badge" id="notifBadge" style="position: absolute; top: -1px; right: -1px; width: 15px; height: 15px; border-radius: 50%; background-color: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-color);">2</span>
+            </button>
+            
+            <!-- Dropdown Panel -->
+            <div class="notif-dropdown" id="notifDropdown" style="display: none; position: absolute; top: 48px; right: 0; width: 300px; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; text-align: left;">
+              <div style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-family: var(--f-h); font-weight: 800; font-size: 0.85rem; color: var(--text-main);">Notifications</span>
+                <button onclick="clearNotifications(event)" style="background: none; border: none; color: var(--accent-gold); font-size: 0.7rem; font-family: var(--f-h); font-weight: 700; cursor: pointer;">Mark read</button>
+              </div>
+              <div class="notif-list" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column;">
+                <div class="notif-item" style="padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; gap: 0.75rem; align-items: flex-start; transition: background-color 0.2s;">
+                  <div style="background-color: rgba(16, 185, 129, 0.08); color: var(--accent-green); padding: 0.3rem; border-radius: 50%; display: flex; font-size: 0.85rem;"><i class="bi bi-file-earmark-check-fill"></i></div>
+                  <div style="flex: 1;">
+                    <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-main); line-height: 1.2;">Documents Verified</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.3;">5 of your uploaded enrollment documents have been verified.</div>
+                    <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; opacity: 0.65;">10 minutes ago</div>
+                  </div>
+                </div>
+                <div class="notif-item" style="padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; gap: 0.75rem; align-items: flex-start; transition: background-color 0.2s;">
+                  <div style="background-color: rgba(59, 130, 246, 0.08); color: var(--accent-blue); padding: 0.3rem; border-radius: 50%; display: flex; font-size: 0.85rem;"><i class="bi bi-credit-card-fill"></i></div>
+                  <div style="flex: 1;">
+                    <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-main); line-height: 1.2;">Statement Ready</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.3;">Your academic fee statement is ready for First Semester payment.</div>
+                    <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; opacity: 0.65;">1 hour ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Class Schedule Grid Widget -->
+      <div class="widget" style="padding: 2rem; position: relative;">
+        <div class="widget-header" style="margin-bottom: 1.5rem;">
+          <h2 class="widget-title"><i class="bi bi-calendar3" style="color: var(--accent-gold); margin-right: 0.5rem;"></i>Weekly Schedule Detail</h2>
+          <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted);" id="scheduleViewShiftLabel">Morning Shift</span>
+        </div>
+
+        <!-- Legend Area -->
+        <div class="legend-row" style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-family: var(--f-h); font-weight: 700; color: var(--text-muted);">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background-color: #3b82f6; display: inline-block;"></span>
+            CSCI 3610
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-family: var(--f-h); font-weight: 700; color: var(--text-muted);">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background-color: #c9992c; display: inline-block;"></span>
+            CSCI 4410
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-family: var(--f-h); font-weight: 700; color: var(--text-muted);">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background-color: #a855f7; display: inline-block;"></span>
+            MATH 3210
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-family: var(--f-h); font-weight: 700; color: var(--text-muted);">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background-color: #10b981; display: inline-block;"></span>
+            CSCI 4750
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-family: var(--f-h); font-weight: 700; color: var(--text-muted);">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background-color: #f97316; display: inline-block;"></span>
+            WRIT 2100
+          </div>
+        </div>
+
+        <!-- Weekly Grid Wrapper -->
+        <div class="calendar-grid-wrapper" style="width: 100%; overflow-x: auto; scrollbar-width: none;">
+          <div id="weeklyCalendarGrid" class="calendar-grid" style="position: relative; border: 1px solid var(--border-color); border-radius: 12px; background-color: rgba(255,255,255,0.01); display: grid; grid-template-columns: 80px repeat(6, 1fr); min-width: 800px; overflow: hidden; transition: border-color 0.25s ease;">
+            <!-- Rendered dynamically by js/student-schedule.js -->
+          </div>
+        </div>
+
+        <!-- Floating Help Button ? -->
+        <button class="help-btn" style="position: absolute; bottom: 2rem; right: 2rem; width: 42px; height: 42px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-family: var(--f-h); font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; z-index: 100;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'; this.style.color='var(--text-main)';" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'; this.style.color='var(--text-muted)';">?</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ---- ACCOUNT SETTINGS / CHANGE PASSWORD MODAL ---- -->
+  <div class="modal-backdrop" id="passwordModal" onclick="if(event.target === this) closePasswordSettings()" style="display: none; position: fixed; inset: 0; background: rgba(5, 8, 16, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 1rem;">
+    <div class="settings-modal-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); overflow: hidden; animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
+      
+      <!-- Modal Header -->
+      <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(201, 153, 44, 0.12); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 0.95rem;">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <div>
+            <h3 style="font-family: var(--f-h); font-size: 1rem; font-weight: 800; color: var(--text-main); margin: 0;">Account Settings</h3>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">Manage security &amp; password</span>
+          </div>
+        </div>
+        <button type="button" onclick="closePasswordSettings()" style="background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; padding: 0.25rem; display: flex; align-items: center; justify-content: center; border-radius: 6px; transition: color 0.2s;" aria-label="Close modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div style="padding: 1.5rem;">
+        
+        <!-- User Summary Pill inside modal -->
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem;">
+          <div class="student-avatar" id="modalAvatarInitials" style="width: 36px; height: 36px; font-size: 0.85rem;">MR</div>
+          <div style="flex: 1; overflow: hidden;">
+            <div style="font-family: var(--f-h); font-weight: 700; font-size: 0.85rem; color: var(--text-main);" id="modalStudentName">Maya Rosenthal</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);" id="modalStudentEmail">student@gnosis.edu.ph</div>
+          </div>
+        </div>
+
+        <form id="changePasswordForm" onsubmit="handlePasswordChange(event)">
+          
+          <!-- Current Password -->
+          <div style="margin-bottom: 1rem;">
+            <label for="currentPassword" style="display: block; font-size: 0.72rem; font-weight: 700; font-family: var(--f-h); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Current Password</label>
+            <div style="position: relative;">
+              <input type="password" id="currentPassword" required placeholder="Enter current password" style="width: 100%; padding: 0.6rem 2.5rem 0.6rem 0.85rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.85rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--accent-gold)'" onblur="this.style.borderColor='var(--border-color)'">
+              <button type="button" onclick="toggleModalPwd('currentPassword', 'currentPwdIcon')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0; font-size: 0.95rem;">
+                <i class="bi bi-eye" id="currentPwdIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- New Password -->
+          <div style="margin-bottom: 1rem;">
+            <label for="newPassword" style="display: block; font-size: 0.72rem; font-weight: 700; font-family: var(--f-h); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">New Password</label>
+            <div style="position: relative;">
+              <input type="password" id="newPassword" required placeholder="Minimum 6 characters" minlength="6" style="width: 100%; padding: 0.6rem 2.5rem 0.6rem 0.85rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.85rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--accent-gold)'" onblur="this.style.borderColor='var(--border-color)'">
+              <button type="button" onclick="toggleModalPwd('newPassword', 'newPwdIcon')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0; font-size: 0.95rem;">
+                <i class="bi bi-eye" id="newPwdIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div style="margin-bottom: 1.25rem;">
+            <label for="confirmPassword" style="display: block; font-size: 0.72rem; font-weight: 700; font-family: var(--f-h); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Confirm New Password</label>
+            <div style="position: relative;">
+              <input type="password" id="confirmPassword" required placeholder="Re-type new password" minlength="6" style="width: 100%; padding: 0.6rem 2.5rem 0.6rem 0.85rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.85rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--accent-gold)'" onblur="this.style.borderColor='var(--border-color)'">
+              <button type="button" onclick="toggleModalPwd('confirmPassword', 'confirmPwdIcon')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0; font-size: 0.95rem;">
+                <i class="bi bi-eye" id="confirmPwdIcon"></i>
+              </button>
+            </div>
+            <div id="pwdMismatchErr" style="display: none; color: #ef4444; font-size: 0.72rem; margin-top: 0.35rem;">Passwords do not match.</div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+            <button type="button" onclick="closePasswordSettings()" style="padding: 0.55rem 1.1rem; border-radius: 8px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); font-family: var(--f-h); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Cancel</button>
+            <button type="submit" id="savePasswordBtn" style="padding: 0.55rem 1.25rem; border-radius: 8px; background: var(--accent-gold, #c9992c); border: none; color: #fff; font-family: var(--f-h); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+              <i class="bi bi-check-circle-fill"></i> Save Changes
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app-alert.js"></script>
+  <script src="js/student-schedule.js"></script>
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Life | Gnosis Academy</title>
+  <meta name="description" content="Discover student activities, extracurricular clubs, sports events, arts, and testimonials at Gnosis Academy.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="header scrolled">
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('portal_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo">
+        <img src="images/Logo_white.png" alt="Gnosis Academy Logo">
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="about.html"><span>About</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="about.html#philosophy">Our Mission & Values</a></li>
+              <li><a href="about.html#faculty">Faculty & Staff</a></li>
+            </ul>
+          </li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="students-life.html" class="active">Student Life</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hamburger toggle for mobile -->
+      <i class="mobile-nav-toggle bi bi-list"></i>
+    </div>
+  </header>
+
+  <!-- Page Title Banner -->
+  <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200');">
+    <div class="container">
+      <h1>Student Life</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>Student Life</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Activities Overview Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Campus Life & Activities</h2>
+          <p>We foster self-expression, active teamwork, and health through our student activities.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Club 1 -->
+          <div class="col-md-6 reveal">
+            <div class="student-activity-item">
+              <div class="icon-box"><i class="bi bi-people-fill"></i></div>
+              <div>
+                <h4>Student Clubs</h4>
+                <p>From robotics assemblies and coding groups to chess challenges and global debate forums. Over 40 unique, student-managed clubs are available on campus.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Club 2 -->
+          <div class="col-md-6 reveal" data-aos-delay="100">
+            <div class="student-activity-item">
+              <div class="icon-box"><i class="bi bi-trophy-fill"></i></div>
+              <div>
+                <h4>Championship Sports</h4>
+                <p>Compete in varsity leagues including football, track, basketball, and swimming. Our athletic facilities help students develop physical coordination and discipline.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Club 3 -->
+          <div class="col-md-6 reveal" data-aos-delay="200">
+            <div class="student-activity-item">
+              <div class="icon-box"><i class="bi bi-music-note-beamed"></i></div>
+              <div>
+                <h4>Arts & Creative Culture</h4>
+                <p>Express your artistic voice in our musical orchestras, theater productions, digital design labs, and classical fine arts galleries.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Club 4 -->
+          <div class="col-md-6 reveal" data-aos-delay="300">
+            <div class="student-activity-item">
+              <div class="icon-box"><i class="bi bi-globe-americas"></i></div>
+              <div>
+                <h4>Global Exchanges</h4>
+                <p>Expand your knowledge borders through our global exchange programs, community partnerships, study abroad modules, and multicultural galas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-bg-alt">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Voices of Our Students</h2>
+          <p>Hear directly from the creators, innovators, and leaders who call Gnosis home.</p>
+        </div>
+
+        <div class="testimonial-grid reveal">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <i class="bi bi-quote quote-icon"></i>
+            <p>Implementing innovative strategy concepts has revolutionized my understanding of industry dynamics. The faculty at Gnosis guides you at every research step.</p>
+            <div class="client-info">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Rachel Bennett" class="client-img">
+              <div class="client-details">
+                <h3>Rachel Bennett</h3>
+                <span class="position">Strategy Director (Alumna)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card highlight">
+            <i class="bi bi-quote quote-icon"></i>
+            <p>Outstanding lab setups and guidance have transformed how I approach robotics testing. The community pushes you to develop technologies that matter.</p>
+            <div class="client-info">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Daniel Morgan" class="client-img">
+              <div class="client-details">
+                <h3>Daniel Morgan</h3>
+                <span class="position">Chief Innovation Officer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <i class="bi bi-quote quote-icon"></i>
+            <p>Collaborative study programs have expanded my cultural horizons. Study abroad projects in environmental ethics helped me secure international roles.</p>
+            <div class="client-info">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Emma Thompson" class="client-img">
+              <div class="client-details">
+                <h3>Emma Thompson</h3>
+                <span class="position">Digital Analyst</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand Info -->
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="footer-logo">
+            <i class="bi bi-buildings"></i>
+            <span>Gnosis Academy</span>
+          </a>
+          <p class="mt-3">Fostering Academic Excellence, Research Ingenuity, and Global Mindsets for over 50 Years.</p>
+          <div class="footer-social-links">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Links column 1 -->
+        <div class="col-lg-2 col-md-6">
+          <h4>Useful Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="students-life.html">Student Life</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Links column 2 -->
+        <div class="col-lg-2 col-md-6">
+          <h4>Explore</h4>
+          <ul class="footer-links-list">
+            <li><a href="academics.html">Science Programs</a></li>
+            <li><a href="academics.html">Business Degrees</a></li>
+            <li><a href="students-life.html">Student Clubs</a></li>
+            <li><a href="news.html">Recent News</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-4 col-md-6">
+          <h4>Contact Details</h4>
+          <p class="mb-1"><i class="bi bi-geo-alt-fill text-success me-2"></i> A108 Adam Street, New York, NY 535022</p>
+          <p class="mb-1"><i class="bi bi-telephone-fill text-success me-2"></i> +1 5589 55488 55</p>
+          <p class="mb-1"><i class="bi bi-envelope-fill text-success me-2"></i> info@Gnosis.edu</p>
+          <p class="mb-1"><i class="bi bi-clock-fill text-success me-2"></i> Mon - Fri: 8:00 AM - 5:00 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 Gnosis Academy. All Rights Reserved. Designed by Antigravity AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <a href="#" class="scroll-to-top"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Bootstrap 5 Bundle JS (Popper + Bootstrap JS) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('portal_theme') || localStorage.getItem('gnosis_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff &amp; Executive Portal Sign In | Gnosis Academy</title>
+  <meta name="description"
+    content="Secure Gnosis Academy Staff Portal Sign In â€” Access Unified Executive Admin, Admissions Office, Registrar Records, and Finance & Treasury." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/Logo.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Core Styles & Login Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <style>
+    /* Strictly Scoped Staff Login Themes */
+    html[data-theme="light"] body .login-form-side {
+      background: linear-gradient(150deg, #fdfaf5 0%, #fdf3d8 55%, #f5e4a0 100%) !important;
+      border-right: 1px solid rgba(26, 39, 68, 0.12) !important;
+    }
+
+    html[data-theme="dark"] body .login-form-side {
+      background: linear-gradient(135deg, #080F25 0%, #1a1240 28%, #0d215e 58%, #083b5e 85%, #080F25 100%) !important;
+      border-right: 1px solid #212C4D !important;
+      position: absolute !important;
+      inset: 0 !important;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+
+    html[data-theme="dark"] body .login-form-side::before {
+      content: '' !important;
+      position: absolute !important;
+      top: -120px !important;
+      left: -120px !important;
+      width: 460px !important;
+      height: 460px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle, rgba(132, 59, 255, 0.35) 0%, rgba(108, 114, 255, 0.15) 45%, rgba(8, 15, 37, 0) 75%) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+
+    html[data-theme="dark"] body .login-form-side::after {
+      content: '' !important;
+      position: absolute !important;
+      bottom: -120px !important;
+      right: -120px !important;
+      width: 480px !important;
+      height: 480px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle, rgba(87, 195, 255, 0.3) 0%, rgba(10, 81, 251, 0.15) 50%, rgba(8, 15, 37, 0) 75%) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+
+    html[data-theme="dark"] body .login-form-inner {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    /* Staff Portal Specific Department Chips System */
+    .staff-dept-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .staff-dept-chip {
+      background: #101535;
+      border: 1px solid #212C4D;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #D1D8F9;
+    }
+
+    .staff-dept-chip i {
+      font-size: 1.25rem;
+      color: #6C72FF;
+      transition: color 0.2s ease;
+    }
+
+    .staff-dept-chip span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .staff-dept-chip:hover {
+      border-color: #6C72FF;
+      transform: translateY(-2px);
+    }
+
+    .staff-dept-chip.active {
+      background: rgba(108, 114, 255, 0.15) !important;
+      border-color: #6C72FF !important;
+      color: #57C3FF !important;
+      box-shadow: 0 4px 14px rgba(108, 114, 255, 0.25);
+    }
+
+    .staff-dept-chip.active i {
+      color: #57C3FF !important;
+    }
+
+    html[data-theme="light"] .staff-dept-chip {
+      background: #ffffff !important;
+      border: 1px solid rgba(26, 39, 68, 0.2) !important;
+      color: #1a2744 !important;
+    }
+
+    html[data-theme="light"] .staff-dept-chip i {
+      color: #1a2744 !important;
+    }
+
+    html[data-theme="light"] .staff-dept-chip.active {
+      background: #1a2744 !important;
+      border-color: #1a2744 !important;
+      color: #ffffff !important;
+    }
+
+    html[data-theme="light"] .staff-dept-chip.active i {
+      color: #c9992c !important;
+    }
+  </style>
+</head>
+
+<body class="login-body staff-page">
+
+  <div class="login-card">
+
+    <!-- Left Panel: Form Side -->
+    <div class="login-form-side">
+      <div class="login-form-inner">
+        <div>
+          <a href="index.html" class="login-brand">
+            <img src="images/Logo_white.png" alt="Gnosis Academy Logo" id="brandLogoImg" class="login-brand-logo"
+              onerror="this.onerror=null; this.src='images/Logo.png';">
+            <span class="login-brand-name">Gnosis Academy</span>
+          </a>
+
+          <div class="login-header-group">
+            <h1 class="login-title">Staff Portal Sign In</h1>
+            <p class="login-subtitle">Welcome back, Officer! Select your target department and authenticate credentials.
+            </p>
+          </div>
+
+          <form id="staffLoginForm" onsubmit="handleStaffLogin(event)">
+
+            <!-- Email / Staff ID -->
+            <div class="login-input-group">
+              <label for="staffEmail">Staff Email or Employee ID</label>
+              <div class="login-input-wrapper">
+                <input id="staffEmail" type="text" class="login-input"
+                  placeholder="e.g. officer@gnosis.edu.ph or ADM-2026-001" required>
+              </div>
+              <div class="f-err" id="e-staffEmail"
+                style="display: none; font-size: 0.75rem; color: #ef4444; margin-top: 0.3rem; padding-left: 0.5rem;">
+                Please enter a valid staff email or ID.
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="login-input-group">
+              <label for="staffPassword">Password</label>
+              <div class="login-input-wrapper">
+                <input id="staffPassword" type="password" class="login-input"
+                  placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()">
+                  <i class="bi bi-eye" id="passwordToggleIcon"></i>
+                </button>
+              </div>
+              <div class="f-err" id="e-staffPassword"
+                style="display: none; font-size: 0.75rem; color: #ef4444; margin-top: 0.3rem; padding-left: 0.5rem;">
+                Password must be at least 6 characters.
+              </div>
+            </div>
+
+            <div class="remember-forgot-row">
+              <label class="remember-checkbox">
+                <input type="checkbox" id="rememberStaff" checked>
+                <span>Remember Credentials</span>
+              </label>
+              <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-submit-btn" id="submitBtn">
+              Sign In to Executive Admin <i class="bi bi-arrow-right-short"></i>
+            </button>
+          </form>
+
+        </div>
+
+        <div class="login-links-footer">
+          <div>
+            Are you a student? <a href="login.html" class="login-link">Student Portal Sign In</a>
+          </div>
+          <div>
+            <a href="about.html" class="login-link">Security Policies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Visual Side â€” Abstract Illustration -->
+    <div class="login-visual-side">
+      <div class="visual-inner">
+
+        <!-- SVG Abstract Background Illustration -->
+        <svg class="visual-svg" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice">
+          <!-- Base Navy Bg -->
+          <rect width="600" height="800" fill="#1a2744" />
+
+          <!-- Large blurred gold blob â€” top right -->
+          <circle cx="520" cy="100" r="200" fill="#c9992c" opacity="0.18" />
+          <!-- Medium blob â€” bottom left -->
+          <circle cx="60" cy="680" r="160" fill="#c9992c" opacity="0.22" />
+          <!-- Small accent blob â€” center -->
+          <circle cx="300" cy="400" r="90" fill="#e0b84a" opacity="0.10" />
+
+          <!-- Decorative rings -->
+          <circle cx="520" cy="100" r="240" fill="none" stroke="#c9992c" stroke-width="1" opacity="0.15" />
+          <circle cx="520" cy="100" r="300" fill="none" stroke="#c9992c" stroke-width="0.5" opacity="0.08" />
+          <circle cx="60" cy="680" r="200" fill="none" stroke="#e0b84a" stroke-width="1" opacity="0.12" />
+
+          <!-- Grid dot pattern -->
+          <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.2" fill="#ffffff" opacity="0.06" />
+          </pattern>
+          <rect width="600" height="800" fill="url(#dots)" />
+
+          <!-- Geometric floating shapes -->
+          <circle cx="80" cy="320" r="70" fill="none" stroke="#c9992c" stroke-width="2" opacity="0.25"
+            class="svg-float-1" />
+          <circle cx="160" cy="160" r="14" fill="#c9992c" opacity="0.55" class="svg-float-2" />
+          <circle cx="460" cy="600" r="20" fill="#e0b84a" opacity="0.40" class="svg-float-3" />
+          <circle cx="380" cy="220" r="6" fill="#ffffff" opacity="0.30" class="svg-float-2" />
+          <circle cx="200" cy="560" r="8" fill="#c9992c" opacity="0.50" class="svg-float-1" />
+          <circle cx="540" cy="420" r="10" fill="#e0b84a" opacity="0.35" class="svg-float-3" />
+
+          <!-- Diagonal accent line cluster -->
+          <line x1="0" y1="500" x2="200" y2="300" stroke="#c9992c" stroke-width="0.8" opacity="0.15" />
+          <line x1="0" y1="530" x2="230" y2="330" stroke="#c9992c" stroke-width="0.5" opacity="0.10" />
+          <line x1="400" y1="800" x2="600" y2="550" stroke="#e0b84a" stroke-width="0.8" opacity="0.15" />
+
+          <!-- Top-left corner bracket -->
+          <path d="M 30 30 L 30 80 M 30 30 L 80 30" stroke="#c9992c" stroke-width="2.5" fill="none" opacity="0.5"
+            stroke-linecap="round" />
+          <!-- Bottom-right corner bracket -->
+          <path d="M 570 770 L 570 720 M 570 770 L 520 770" stroke="#e0b84a" stroke-width="2.5" fill="none"
+            opacity="0.5" stroke-linecap="round" />
+        </svg>
+
+        <!-- Auto-cycling Tagline Carousel -->
+        <div class="visual-tagline" id="taglineCarousel">
+          <div class="visual-tagline-container">
+            <div class="tagline-slides-wrapper">
+              <!-- Slide 1: Staff Governance -->
+              <div class="tagline-slide active" id="slide-0">
+                <div class="visual-tagline-icon" style="color:#57C3FF;"><i class="bi bi-shield-lock-fill"></i></div>
+                <h2 class="visual-tagline-title">Institutional Governance &amp; Security</h2>
+                <p class="visual-tagline-sub">Manage academic operations, student credential audits, and department
+                  workflows seamlessly.</p>
+              </div>
+
+              <!-- Slide 2: Data Integrity -->
+              <div class="tagline-slide" id="slide-1">
+                <div class="visual-tagline-icon" style="color:#8951FF;"><i class="bi bi-database-check"></i></div>
+                <h2 class="visual-tagline-title">Integrated Data Integrity</h2>
+                <p class="visual-tagline-sub">Role-based access control protecting academic transcripts, financial
+                  ledger balancing, and registrar issuance.</p>
+              </div>
+
+              <!-- Slide 3: Real-Time Intelligence -->
+              <div class="tagline-slide" id="slide-2">
+                <div class="visual-tagline-icon" style="color:#21C3FC;"><i class="bi bi-speedometer2"></i></div>
+                <h2 class="visual-tagline-title">Real-Time Operational Metrics</h2>
+                <p class="visual-tagline-sub">Live monitoring of enrollment capacity quotas, fee collections, and
+                  automated SIS handoffs.</p>
+              </div>
+            </div>
+
+            <!-- Dot indicators -->
+            <div class="visual-tagline-dots">
+              <span class="vt-dot active" onclick="goToSlide(0)"></span>
+              <span class="vt-dot" onclick="goToSlide(1)"></span>
+              <span class="vt-dot" onclick="goToSlide(2)"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating stat badge — top -->
+        <div class="overlay-stat-badge top-badge">
+          <i class="bi bi-shield-check overlay-stat-icon" style="color:#57C3FF;"></i>
+          <div>
+            <div class="overlay-stat-value">Unified Login</div>
+            <div class="overlay-stat-label">Role-Based Access</div>
+          </div>
+        </div>
+
+        <!-- Floating stat badge â€” bottom -->
+        <div class="overlay-stat-badge bottom-badge">
+          <i class="bi bi-check-all overlay-stat-icon" style="color:#8951FF;"></i>
+          <div>
+            <div class="overlay-stat-value">99.9% Uptime</div>
+            <div class="overlay-stat-label">Secure Institutional Access</div>
+          </div>
+        </div>
+
+        <!-- Round Corner Theme Toggle Button (Lower Right Corner of Visual Panel) -->
+        <button class="visual-theme-toggle" id="themeToggleBtn" onclick="toggleLoginTheme()"
+          title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script for Unified Authentication & Theme Toggle -->
+  <script>
+    let selectedDepartment = 'admin';
+
+    const deptMap = {
+      admin: {
+        name: 'Executive Admin',
+        url: 'Admin side/admin-dashboard.html',
+        btnText: 'Sign In to Executive Admin'
+      },
+      admission: {
+        name: 'Admissions',
+        url: 'Admission side/admission-dashboard.html',
+        btnText: 'Sign In to Admissions'
+      },
+      records: {
+        name: 'Registrar',
+        url: 'Records side/records-dashboard.html',
+        btnText: 'Sign In to Registrar'
+      },
+      cashier: {
+        name: 'Cashier POS',
+        url: 'Finance/finance-cashier.html',
+        btnText: 'Sign In to Cashier POS'
+      },
+      treasury: {
+        name: 'Treasury',
+        url: 'Finance/finance-treasury.html',
+        btnText: 'Sign In to Treasury'
+      }
+    };
+
+    function selectDept(dept) {
+      selectedDepartment = dept;
+      document.querySelectorAll('.staff-dept-chip').forEach(c => c.classList.remove('active'));
+      
+      // Target correct element even if icon is clicked
+      const targetChip = document.querySelector(`.staff-dept-chip[data-dest="${dept}"]`);
+      if (targetChip) {
+        targetChip.classList.add('active');
+      }
+      
+      const submitBtn = document.getElementById('submitBtn');
+      if (submitBtn) {
+        submitBtn.innerHTML = `${deptMap[dept].btnText} <i class="bi bi-arrow-right-short"></i>`;
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('staffPassword');
+      const icon = document.getElementById('passwordToggleIcon');
+      if (!input || !icon) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'bi bi-eye';
+      }
+    }
+
+    function handleStaffLogin(event) {
+      event.preventDefault();
+      
+      const emailInput = document.getElementById('staffEmail');
+      const passwordInput = document.getElementById('staffPassword');
+      
+      const emailError = document.getElementById('e-staffEmail');
+      const passwordError = document.getElementById('e-staffPassword');
+      
+      let isValid = true;
+      
+      // Validation for Staff Email or Employee ID Format
+      const emailVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@(gnosis\.edu(\.ph)?|gmail\.com)$/i;
+      const idRegex = /^[A-Z]{3,4}-\d{4}-\d{3,4}$/;
+
+      if (!emailRegex.test(emailVal) && !idRegex.test(emailVal)) {
+        emailError.innerHTML = "Please enter a valid Gnosis email (e.g. officer@gnosis.edu.ph), Gmail, or Employee ID format (e.g. ADM-2026-001).";
+        emailError.style.display = 'block';
+        emailInput.classList.add('input-error');
+        isValid = false;
+      } else {
+        emailError.style.display = 'none';
+        emailInput.classList.remove('input-error');
+      }
+      
+      // Validation for Password
+      if (passwordInput.value.length < 6) {
+        passwordError.style.display = 'block';
+        passwordInput.classList.add('input-error');
+        isValid = false;
+      } else {
+        passwordError.style.display = 'none';
+        passwordInput.classList.remove('input-error');
+      }
+      
+      if (isValid) {
+        showToast('Authentication successful! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = deptMap[selectedDepartment].url;
+        }, 1500);
+      } else {
+        showToast('Please correct the validation errors.', 'error');
+      }
+    }
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.style.cssText = "background:#ffffff!important; border-left:5px solid #a67c20!important; border-radius:14px!important; padding:14px 20px!important; box-shadow:0 10px 30px rgba(0,0,0,0.18)!important; display:flex!important; align-items:center!important; gap:12px!important; font-size:0.88rem!important; font-weight:700!important; color:#1f2937!important;";
+
+      let icon = "bi-info-circle-fill";
+      if (type === "error") icon = "bi-x-circle-fill";
+      if (type === "success") icon = "bi-check-circle-fill";
+
+      toast.innerHTML = `<i class="bi ${icon}" style="color:#3b82f6; font-size:1.2rem;"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(100%)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function handleForgotPassword(event) {
+      event.preventDefault();
+      showToast('Staff password reset instructions sent to your registered department head.', 'info');
+    }
+  </script>
+
+  <!-- Dynamic Light & Dark Theme Switcher JS Function for Staff Login -->
+  <script>
+    function toggleLoginTheme() {
+      var current = document.documentElement.getAttribute('data-theme') || 'dark';
+      var next = current === 'dark' ? 'light' : 'dark';
+
+      // 1. Set data-theme attribute on root <html> tag
+      document.documentElement.setAttribute('data-theme', next);
+
+      // 2. Persist selection in localStorage
+      localStorage.setItem('portal_theme', next);
+      localStorage.setItem('gnosis_theme', next);
+
+      // 3. Toggle button icon
+      var icon = document.getElementById('themeToggleIcon');
+      if (icon) {
+        icon.className = next === 'light' ? 'bi bi-moon-fill' : 'bi bi-sun-fill';
+      }
+
+      // 4. Toggle brand logo image (Logo_white.png <-> Logo.png)
+      var logo = document.getElementById('brandLogoImg');
+      if (logo) {
+        var src = logo.getAttribute('src');
+        if (next === 'dark') {
+          if (src.indexOf('Logo_white.png') === -1 && src.indexOf('Logo') !== -1) {
+            logo.setAttribute('src', src.replace(/Logo\.(jpg|png)/, 'Logo_white.png'));
+          }
+        } else {
+          if (src.indexOf('Logo_white.png') !== -1) {
+            logo.setAttribute('src', src.replace('Logo_white.png', 'Logo.png'));
+          }
+        }
+      }
+
+      // 5. Display theme toggle toast notification
+      if (typeof showToast === 'function') {
+        showToast(next === 'dark' ? 'Switched to dark theme mode.' : 'Switched to light theme mode.', 'info');
+      }
+    }
+
+    // Sync theme on initial page load
+    document.addEventListener('DOMContentLoaded', function () {
+      var theme = localStorage.getItem('portal_theme') || localStorage.getItem('gnosis_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+
+      var icon = document.getElementById('themeToggleIcon');
+      if (icon) {
+        icon.className = theme === 'light' ? 'bi bi-moon-fill' : 'bi bi-sun-fill';
+      }
+
+      var logo = document.getElementById('brandLogoImg');
+      if (logo) {
+        var src = logo.getAttribute('src');
+        if (theme === 'dark') {
+          if (src.indexOf('Logo_white.png') === -1 && src.indexOf('Logo') !== -1) {
+            logo.setAttribute('src', src.replace(/Logo\.(jpg|png)/, 'Logo_white.png'));
+          }
+        } else {
+          if (src.indexOf('Logo_white.png') !== -1) {
+            logo.setAttribute('src', src.replace('Logo_white.png', 'Logo.png'));
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,196 @@
+﻿$css = @'
+/* ============================================================
+   Gnosis Academy â€” Admin Shared Layout
+   css/admin-shared.css
+   Shared sidebar, topbar, KPI cards, tables, badges
+   Import this on every admin page alongside the page CSS.
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --sidebar-bg:#0b0e1a; --sidebar-border:rgba(255,255,255,0.06); --sidebar-w:252px;
+  --topbar-bg:#ffffff; --topbar-border:#e8eaee;
+  --content-bg:#f2f4f8; --card-bg:#ffffff; --card-border:#e4e7ef;
+  --card-shadow:0 2px 12px rgba(11,14,26,0.07);
+  --text-main:#0f1629; --text-mid:#4a5472; --text-muted:#8f96ae; --text-light:#c4c9d9;
+  --gold:#c9992c; --gold-light:rgba(201,153,44,0.12); --gold-glow:rgba(201,153,44,0.25);
+  --blue:#1e6aad; --blue-light:rgba(30,106,173,0.1);
+  --green:#10a37a; --green-light:rgba(16,163,122,0.1);
+  --purple:#7c3aed; --purple-light:rgba(124,58,237,0.1);
+  --teal:#0e8faa; --teal-light:rgba(14,143,170,0.1);
+  --red:#d94f4f; --red-light:rgba(217,79,79,0.1);
+  --warn:#d97a1a; --warn-light:rgba(217,122,26,0.1);
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px;
+}
+
+html,body{height:100%;font-family:'Inter',-apple-system,sans-serif;background:var(--content-bg);color:var(--text-main);font-size:14px;line-height:1.5}
+
+/* â”€â”€ SHELL â”€â”€ */
+.admin-shell{display:flex;min-height:100vh}
+
+/* â”€â”€ SIDEBAR â”€â”€ */
+.adm-sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;overflow-y:auto;overflow-x:hidden;transition:width .25s ease;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.06) transparent}
+.adm-logo{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid var(--sidebar-border);flex-shrink:0}
+.adm-logo-img{width:32px;height:32px;object-fit:contain;border-radius:8px;flex-shrink:0}
+.adm-logo-fallback{width:32px;height:32px;border-radius:8px;background:var(--gold);color:#fff;font-weight:900;font-size:1rem;display:none;align-items:center;justify-content:center;flex-shrink:0}
+.adm-logo-name{font-family:'Sora',sans-serif;font-weight:800;font-size:.95rem;color:#fff;letter-spacing:-.02em;display:block}
+.adm-logo-sub{font-size:.65rem;color:rgba(255,255,255,.35);display:block;margin-top:1px}
+.adm-nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:1px}
+.adm-nav-label{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:14px 8px 5px}
+.adm-nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r-sm);color:rgba(255,255,255,.52);text-decoration:none;font-size:.8rem;font-weight:500;transition:background .15s,color .15s;position:relative}
+.adm-nav-item i{font-size:.92rem;flex-shrink:0;width:18px;text-align:center}
+.adm-nav-item span{flex:1}
+.adm-nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.adm-nav-item.active{background:var(--gold-light);color:var(--gold);border-left:2px solid var(--gold);padding-left:8px}
+.adm-nav-badge{font-size:.65rem;font-weight:700;background:var(--blue);color:#fff;border-radius:20px;padding:1px 6px;flex-shrink:0}
+.adm-nav-badge.warn{background:var(--warn)}
+.adm-profile-chip{display:flex;align-items:center;gap:9px;padding:12px 14px;border-top:1px solid var(--sidebar-border);cursor:pointer;flex-shrink:0;transition:background .15s;position:relative}
+.adm-profile-chip:hover{background:rgba(255,255,255,.04)}
+.adm-profile-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.adm-profile-name{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);display:block}
+.adm-profile-role{font-size:.65rem;color:rgba(255,255,255,.35);display:block}
+.adm-profile-dots{color:rgba(255,255,255,.3);font-size:.9rem;margin-left:auto}
+.adm-profile-menu{position:absolute;bottom:70px;left:10px;right:10px;background:#1a1f33;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:6px;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.adm-profile-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:none;background:none;color:rgba(255,255,255,.7);font-size:.78rem;cursor:pointer;border-radius:var(--r-sm);text-align:left;transition:background .15s}
+.adm-profile-menu button:hover{background:rgba(255,255,255,.07);color:#fff}
+
+/* â”€â”€ MAIN â”€â”€ */
+.adm-main{flex:1;margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-height:100vh}
+
+/* â”€â”€ TOPBAR â”€â”€ */
+.adm-topbar{position:sticky;top:0;z-index:100;background:var(--topbar-bg);border-bottom:1px solid var(--topbar-border);height:60px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.adm-topbar-left,.adm-topbar-right{display:flex;align-items:center;gap:10px}
+.adm-topbar-menu-btn{width:36px;height:36px;border-radius:var(--r-sm);border:none;background:none;color:var(--text-mid);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.adm-topbar-menu-btn:hover{background:var(--content-bg)}
+.adm-breadcrumb{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--text-muted)}
+.adm-breadcrumb-root{color:var(--text-mid);font-weight:500}
+.adm-breadcrumb-page{color:var(--text-main);font-weight:600}
+.adm-breadcrumb i{font-size:.65rem}
+.adm-search-wrap{position:relative;display:flex;align-items:center}
+.adm-search-icon{position:absolute;left:10px;color:var(--text-muted);font-size:.8rem;pointer-events:none}
+.adm-search{width:260px;height:36px;padding:0 40px 0 32px;border:1px solid var(--card-border);border-radius:var(--r-sm);background:var(--content-bg);color:var(--text-main);font-size:.8rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.adm-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-light)}
+.adm-search-kbd{position:absolute;right:8px;background:var(--card-border);border-radius:4px;padding:1px 5px;font-size:.65rem;color:var(--text-muted)}
+.adm-term-badge{display:flex;align-items:center;gap:5px;background:var(--gold-light);color:var(--gold);border:1px solid var(--gold-glow);border-radius:20px;padding:4px 12px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.adm-notif-wrap{position:relative}
+.adm-icon-btn{width:36px;height:36px;border-radius:var(--r-sm);border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-mid);font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:border-color .2s}
+.adm-icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.adm-notif-dot{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;border-radius:20px;padding:1px 5px;min-width:18px;text-align:center}
+.adm-notif-dropdown{position:absolute;top:calc(100% + 8px);right:0;width:320px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);box-shadow:0 12px 32px rgba(0,0,0,.12);z-index:500;overflow:hidden}
+.adm-notif-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--card-border);font-size:.82rem;font-weight:700;color:var(--text-main)}
+.adm-notif-item{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px solid #f0f2f7;transition:background .15s}
+.adm-notif-item:last-child{border-bottom:none}
+.adm-notif-item:hover{background:#fafbfd}
+.adm-notif-item.unread{background:rgba(201,153,44,.03)}
+.adm-notif-dot-tag{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.adm-notif-dot-tag.blue{background:var(--blue)}
+.adm-notif-dot-tag.warn{background:var(--warn)}
+.adm-notif-dot-tag.green{background:var(--green)}
+.adm-notif-dot-tag.red{background:var(--red)}
+.adm-notif-title{font-size:.78rem;font-weight:600;color:var(--text-main)}
+.adm-notif-time{font-size:.68rem;color:var(--text-muted);margin-top:2px}
+.adm-header-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:2px solid var(--gold-glow)}
+
+/* â”€â”€ CONTENT â”€â”€ */
+.adm-content{flex:1;padding:24px;display:flex;flex-direction:column;gap:20px}
+.adm-section-title{font-size:.88rem;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:6px}
+.adm-section-title i{color:var(--gold)}
+.adm-page-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.adm-page-title{font-family:'Sora',sans-serif;font-size:1.55rem;font-weight:800;color:var(--text-main);letter-spacing:-.03em;margin:0}
+.adm-page-sub{font-size:.78rem;color:var(--text-muted);margin-top:3px}
+.adm-page-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+/* â”€â”€ BUTTONS â”€â”€ */
+.adm-btn-primary{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--r-sm);background:var(--gold);border:none;color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;transition:filter .2s,transform .1s;font-family:inherit}
+.adm-btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.adm-btn-secondary{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:var(--r-sm);background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-mid);font-size:.8rem;font-weight:600;cursor:pointer;transition:border-color .2s;font-family:inherit}
+.adm-btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* â”€â”€ KPI CARDS â”€â”€ */
+.adm-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.adm-kpi-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--card-shadow);display:flex;align-items:flex-start;gap:12px;transition:transform .18s,box-shadow .18s}
+.adm-kpi-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.adm-kpi-icon{width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.adm-kpi-icon.blue{background:var(--blue-light);color:var(--blue)}
+.adm-kpi-icon.gold{background:var(--gold-light);color:var(--gold)}
+.adm-kpi-icon.green{background:var(--green-light);color:var(--green)}
+.adm-kpi-icon.purple{background:var(--purple-light);color:var(--purple)}
+.adm-kpi-icon.teal{background:var(--teal-light);color:var(--teal)}
+.adm-kpi-icon.red{background:var(--red-light);color:var(--red)}
+.adm-kpi-icon.warn{background:var(--warn-light);color:var(--warn)}
+.adm-kpi-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.adm-kpi-value{font-size:1.45rem;font-weight:800;color:var(--text-main);letter-spacing:-.02em;margin-top:2px}
+.adm-kpi-trend{font-size:.68rem;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:3px}
+.adm-kpi-trend.up{color:var(--green)}
+.adm-kpi-trend.down{color:var(--red)}
+.adm-kpi-trend.warn{color:var(--warn)}
+
+/* â”€â”€ FILTER BAR â”€â”€ */
+.ap-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ap-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.ap-tab{padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);background:none;font-size:.75rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .15s;font-family:inherit}
+.ap-tab:hover{border-color:var(--gold);color:var(--gold)}
+.ap-tab.active{background:var(--gold);border-color:var(--gold);color:#fff}
+.ap-search-wrap{display:flex;align-items:center;gap:6px;border:1px solid var(--card-border);border-radius:var(--r-sm);padding:6px 12px;background:var(--card-bg);min-width:220px}
+.ap-search-wrap i{color:var(--text-muted);font-size:.8rem}
+.ap-search{border:none;background:none;outline:none;font-size:.78rem;color:var(--text-main);width:100%;font-family:inherit}
+
+/* â”€â”€ TABLE CARD â”€â”€ */
+.adm-table-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--card-shadow);overflow:hidden}
+.adm-table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.adm-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.adm-table th{text-align:left;padding:8px 10px;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--card-border);white-space:nowrap}
+.adm-table td{padding:9px 10px;border-bottom:1px solid #f2f4f8;color:var(--text-mid);vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:none}
+.adm-table tr:hover td{background:#fafbfd}
+.adm-dept-name{font-weight:600;color:var(--text-main)!important}
+.adm-change-up{color:var(--green)!important;font-weight:600}
+.adm-change-down{color:var(--red)!important;font-weight:600}
+
+/* â”€â”€ STATUS BADGES â”€â”€ */
+.adm-status-badge{font-size:.65rem;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.adm-status-badge.open{background:var(--green-light);color:var(--green)}
+.adm-status-badge.near{background:var(--warn-light);color:var(--warn)}
+.adm-status-badge.full{background:var(--red-light);color:var(--red)}
+.adm-status-badge.blue-b{background:var(--blue-light);color:var(--blue)}
+.adm-status-badge.purple-b{background:var(--purple-light);color:var(--purple)}
+.adm-status-badge.gold-b{background:var(--gold-light);color:var(--gold)}
+
+/* â”€â”€ ACTION BUTTONS â”€â”€ */
+.ap-actions{display:flex;gap:4px;align-items:center}
+.ap-act-btn{width:28px;height:28px;border-radius:var(--r-sm);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:filter .15s}
+.ap-act-btn.view{background:var(--blue-light);color:var(--blue)}
+.ap-act-btn.ok{background:var(--green-light);color:var(--green)}
+.ap-act-btn.warn{background:var(--warn-light);color:var(--warn)}
+.ap-act-btn.del{background:var(--red-light);color:var(--red)}
+.ap-act-btn.purple{background:var(--purple-light);color:var(--purple)}
+.ap-act-btn:hover{filter:brightness(.88)}
+
+/* â”€â”€ PERSON CELL â”€â”€ */
+.ap-person{display:flex;align-items:center;gap:8px}
+.ap-avatar{width:30px;height:30px;border-radius:50%;background:var(--gold-light);color:var(--gold);font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--gold-glow)}
+.ap-name{font-weight:600;color:var(--text-main);font-size:.78rem}
+.ap-id{font-size:.65rem;color:var(--text-muted)}
+.ap-file-link{color:var(--blue);text-decoration:none;font-size:.72rem;display:flex;align-items:center;gap:4px}
+.ap-file-link:hover{text-decoration:underline}
+
+/* â”€â”€ RECOMMENDATION NOTE â”€â”€ */
+.adm-rec-note{display:flex;gap:8px;align-items:flex-start;background:var(--gold-light);border:1px solid var(--gold-glow);border-radius:var(--r-sm);padding:10px 12px;font-size:.72rem;color:var(--text-mid);line-height:1.45}
+.adm-rec-note i{color:var(--gold);font-size:.85rem;flex-shrink:0;margin-top:1px}
+.adm-rec-note strong{color:var(--gold)}
+
+/* â”€â”€ COLLAPSED SIDEBAR â”€â”€ */
+.admin-shell.sidebar-collapsed .adm-sidebar{width:60px}
+.admin-shell.sidebar-collapsed .adm-main{margin-left:60px}
+.admin-shell.sidebar-collapsed .adm-logo-text,
+.admin-shell.sidebar-collapsed .adm-nav-item span,
+.admin-shell.sidebar-collapsed .adm-nav-label,
+.admin-shell.sidebar-collapsed .adm-nav-badge,
+.admin-shell.sidebar-collapsed .adm-profile-info,
+.admin-shell.sidebar-collapsed .adm-profile-dots{display:none}
+.admin-shell.sidebar-collapsed .adm-nav-item{justify-content:center}
+.admin-shell.sidebar-collapsed .adm-profile-chip{justify-content:center}
+'@
+Set-Content -Path "c:\Users\neilp\OneDrive\Desktop\New folder\css\admin-shared.css" -Encoding UTF8 -Value $css
+Write-Host "OK: css/admin-shared.css"
